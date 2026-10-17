@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.totem.core.gametest.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ManualBookTestAccess", "ManualPacketProbeMixin"],
+  "injectors": {"defaultRequire": 1}
+}

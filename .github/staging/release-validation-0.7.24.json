@@ -1,0 +1,12 @@
+{
+  "version": "0.7.24",
+  "java": 25,
+  "minecraft": "26.3",
+  "artifact": "totem-core-0.7.24.jar",
+  "sha512": "a59834c6e9f27af7cc6e282ca21248f4277f4c2757bfc4aba29831608d6a7343d096d96cc02b9a701a92ae90799bce082e9372d55d768b6c9a3ca1f6fb3471a7",
+  "unit_tests": 56,
+  "server_gametests": 0,
+  "validation_scope": "Source-hashed native production client tests passed including TOC multi-page/113 virtual pages/zh_tw/ordinary-book links/read-only zero packets/remote updates. Scoped owner-UI dedicated server+target+observer E2E passed; not handbook-specific relay coverage. All production classes in versioned JAR byte-identical to validated candidate. Exact-source remote Build and publisher dry run/read-back required.",
+  "evidence": "test-artifacts/manual-contents-navigation-20261017/evidence.json (local; not committed)",
+  "independent_review": "Implementation, fixture, release manifest and versioned artifact independent review passed; all75 production classes identical to validated candidate, only fabric.mod.json differs. Existing Contents/page-label overlap remains outside this input fix. Exact-source CI/dry run/readback remain required."
+}

@@ -1,5 +1,7 @@
 package dev.totem.core.mixin.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import dev.totem.core.api.v1.client.observer.ObserverReadOnlyScreen;
 import dev.totem.core.api.v1.client.manual.TotemManualPageOverlayRegistry;
 import dev.totem.core.api.v1.client.manual.TotemManualPageRenderContext;
 import dev.totem.core.api.v1.manual.TotemManualAssembler;
@@ -163,7 +165,7 @@ abstract class BookViewScreenMixin extends Screen {
             boolean doubleClick,
             CallbackInfoReturnable<Boolean> callback
     ) {
-        if (!totem$isManual() || event.button() != 0) {
+        if (!totem$isManual() || event.button() != InputConstants.MOUSE_BUTTON_LEFT) {
             return;
         }
         totem$ensureVirtualPages();
@@ -177,6 +179,10 @@ abstract class BookViewScreenMixin extends Screen {
             );
         }
         if (sectionIndex < 0) {
+            return;
+        }
+        if ((Object) this instanceof ObserverReadOnlyScreen observer && observer.totem$isObserverReadOnly()) {
+            callback.setReturnValue(true);
             return;
         }
         int targetPage = TotemManualAssembler.sectionStartPage(totem$manualSections, sectionIndex);
