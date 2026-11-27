@@ -1,0 +1,44 @@
+{
+  "task_id": "f0b7c89a-2e33-4e4f-a561-22555b355e5b",
+  "repo": "/home/thomas/workspace/TotemCore",
+  "branch": "fix/manual-contents-navigation",
+  "head": "37150bd877e8ecb239af51142ee18c05bec92e07",
+  "status": "complete-unpublished",
+  "root_cause": "MC26.3 InputConstants.MOUSE_BUTTON_LEFT=1; Core manual contents still tests button0.",
+  "scope": "Core-only input fix and native book client regression; no shared API/schema/source consumer changes; no release.",
+  "private_build": "/tmp/totem-core-manual-navigation-build",
+  "official_core_sha512": "c3d2f88252ee23500d91f7d49a742f47ae981f25acf1e3cdfcf76c81aa36319943ea92f7aa0a7caf1685d89cb765a1e83ac6a0ee1f1af00cec9ea071cdbe923d",
+  "pending": [
+    "No merge/release requested for Core fix.",
+    "Pre-existing Contents button/page label overlap remains outside input fix."
+  ],
+  "validation": [
+    "Initial unit/assemble/compile passed; client fixture Mixin package overlapped Core client package and was corrected.",
+    "Confirmed baseline native left-click failure: contents entry0 did not reach expected chapter spread4; baseline exit1 after actual test execution.",
+    "Production fix uses InputConstants.MOUSE_BUTTON_LEFT and consumes only matched readonly TOC clicks; preserves native Done/outside click and remote setPage.",
+    "All eight screenshots/assertions completed; thread dump proves Fabric integrated-world close barrier deadlock. Terminated only test PID44447. Manual UI test needs no world; remove unnecessary integrated-world fixture and rerun.",
+    "Independent visual review identified pre-existing Contents button/page-label overlap; no layout changes in input fix.",
+    "Scoped owner-UI three-JVM compatibility E2E exit0, published consumer artifacts with candidate Core; not handbook-specific relay coverage.",
+    "Production JAR comparison: only BookViewScreenMixin.class differs; all API classes identical; official Core.23 SHA512 preserved.",
+    "No-world fixture fails ItemStack components not bound: restored integrated world with waitTicks5 after screen close before Fabric teardown.",
+    "Final integrated-world native client suite normal exit0, BUILD SUCCESSFUL in3m29s; waitTicks5 resolves teardown."
+  ],
+  "validation_session": 93035,
+  "files": {
+    "build.gradle": "49aba5a3dec0077e5c160c36577bb814c6e01379101f537ab2dd7f1a18253d8d",
+    "src/main/java/dev/totem/core/mixin/client/BookViewScreenMixin.java": "b6966507ea58843dcf06998c5f370826d1685cb79587293c337f4862ab2515f9",
+    "src/gametest/java/dev/totem/core/gametest/client/ManualContentsClientGameTest.java": "28b75a703cf82afb9bb918b86430d9fae7aa84a0d95a5ce57a29f5e8af6e8db3",
+    "src/gametest/java/dev/totem/core/gametest/client/ManualPacketProbe.java": "40e6bd1975c0816f9370c93c82c9e39bc44a2322197998e94b3d7f553e9e2199",
+    "src/gametest/java/dev/totem/core/gametest/mixin/ManualBookTestAccess.java": "23808eadfcfc22e1966044565a3ae8ae86928da461177a1d82334ff2401f114e",
+    "src/gametest/java/dev/totem/core/gametest/mixin/ManualPacketProbeMixin.java": "56ebca28302ddceab477efa288a3f51ccbeee67f558d07681965865faf59e206",
+    "src/gametest/resources/fabric.mod.json": "799b6adb01be8058a72d37ff92176c4aae4c0f88b3d315240dad61f865b1529e",
+    "src/gametest/resources/totem-core-gametest.mixins.json": "4d2262ef4d8d0533d17b508198e005f8f6378139f8ea2b24b5ed4e4f157ebe81"
+  },
+  "unit_results": {
+    "tests": 56,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "test_jar_sha512": "28e321a9f2819818e4dfa7d0bf1ee0341a2ec8c862514070e8240045f0dc22bf4159b8eb3d3cf0b83c8fb1b315c520fb27f817ca69654943ec9d98f628899953"
+}
