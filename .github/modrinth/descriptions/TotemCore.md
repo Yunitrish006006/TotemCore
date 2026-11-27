@@ -21,7 +21,7 @@ Check the Dependencies section of your selected gameplay release. Older releases
 
 ## For modpack makers and developers
 
-Choose the gameplay modules you want; installing the library does not install them automatically. The [API documentation](https://github.com/Yunitrish006006/TotemCore/blob/master/docs/api-v1.md) describes integration contracts and compatibility rules.
+Choose the gameplay modules you want; installing the library does not install them automatically. The [API documentation](https://github.com/Yunitrish006006/TotemCore/blob/main/docs/api-v1.md) describes integration contracts and compatibility rules.
 
 [Source and documentation](https://github.com/Yunitrish006006/TotemCore) · [Report an issue](https://github.com/Yunitrish006006/TotemCore/issues)
 
