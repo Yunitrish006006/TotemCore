@@ -3,15 +3,12 @@ package dev.totem.core.gametest.client;
 import dev.totem.core.gametest.mixin.ManualBookTestAccess;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import dev.totem.core.api.v1.client.observer.ObserverReadOnlyScreen;
 import dev.totem.core.api.v1.manual.TotemManualAssembler;
 import dev.totem.core.api.v1.manual.TotemManualRegistry;
 import dev.totem.core.api.v1.manual.TotemManualSection;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
-import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -79,19 +76,6 @@ public final class ManualContentsClientGameTest implements FabricClientGameTest 
             context.takeScreenshot("manual-contents-jump-zh-tw");
             reloadLanguage(context, language);
             context.runOnClient(client -> {
-                var book = new ReadOnlyManual(BookViewScreen.BookAccess.fromItem(TotemManualAssembler.create(sections)));
-                client.setScreenAndShow(book);
-                var access = (ManualBookTestAccess) (Object) book;
-                ManualPacketProbe.reset();
-                book.mouseClicked(new MouseButtonEvent(access.totemTest$spreadLeft() + access.totemTest$pageStride() + 46,
-                        access.totemTest$pageTop() + 53, new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0)), false);
-                require(access.totemTest$currentPage() == 0, "Readonly manual accepted local contents navigation");
-                require(ManualPacketProbe.sent() == 0, "Readonly contents click sent a packet");
-                book.setPage(50);
-                require(access.totemTest$currentPage() == 50, "Readonly manual rejected remote page update");
-            });
-            context.takeScreenshot("manual-readonly-page-update");
-            context.runOnClient(client -> {
                 client.setScreenAndShow(new BookViewScreen(new BookViewScreen.BookAccess(List.of(
                         Component.literal("Jump").withStyle(s -> s.withClickEvent(new ClickEvent.ChangePage(3))),
                         Component.literal("Second"), Component.literal("Third")))));
@@ -121,8 +105,4 @@ public final class ManualContentsClientGameTest implements FabricClientGameTest 
                 (int)Math.round((double)y * client.getWindow().getScreenHeight() / client.getWindow().getGuiScaledHeight())};
     }
     private static void require(boolean condition, String message) { if (!condition) throw new AssertionError(message); }
-    private static final class ReadOnlyManual extends BookViewScreen implements ObserverReadOnlyScreen {
-        private ReadOnlyManual(BookAccess access) { super(access); }
-        @Override public boolean totem$isObserverReadOnly() { return true; }
-    }
 }

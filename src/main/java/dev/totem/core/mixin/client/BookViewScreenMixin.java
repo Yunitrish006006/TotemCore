@@ -12,14 +12,13 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -107,14 +106,14 @@ abstract class BookViewScreenMixin extends Screen {
         forwardButton.setX(spreadLeft + totem$pageStride() + totem$pageWidth() - 76);
         forwardButton.setY(navigationY);
 
-        int contentsX = spreadLeft >= 62 ? spreadLeft - 58 : spreadLeft + 34;
+        int contentsX = Math.max(0, totem$doneButtonX() - 60);
         addRenderableWidget(Button.builder(
                         Component.translatable("button.totem.manual.contents"),
                         button -> {
                             currentPage = 0;
                             totem$updateButtonVisibility();
                         })
-                .bounds(contentsX, pageTop + 8, 54, 20)
+                .bounds(contentsX, totem$doneButtonY(), 54, 20)
                 .build());
         totem$updateButtonVisibility();
     }
@@ -126,7 +125,7 @@ abstract class BookViewScreenMixin extends Screen {
         }
         totem$ensureVirtualPages();
         int lastPage = Math.max(0, totem$pageCount() - 1);
-        int target = Mth.clamp(requestedPage, 0, lastPage) & ~1;
+        int target = Math.clamp(requestedPage, 0, lastPage) & ~1;
         if (target == currentPage) {
             callback.setReturnValue(false);
             return;
@@ -194,25 +193,22 @@ abstract class BookViewScreenMixin extends Screen {
     @Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true)
     private void totem$renderSpreadBackground(
             GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float partialTick,
             CallbackInfo callback
     ) {
         if (!totem$isManual()) {
             return;
         }
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+        super.extractBackground(graphics);
         int spreadLeft = totem$spreadLeft();
         int pageTop = totem$pageTop();
         int pageWidth = totem$pageWidth();
         int pageHeight = totem$pageHeight();
-        graphics.blit(RenderPipelines.GUI_TEXTURED, totem$LEFT_PAGE_BACKGROUND,
+        graphics.blit(GuiPipeline.TEXTURED, totem$LEFT_PAGE_BACKGROUND,
                 spreadLeft, pageTop, 0.0F, 0.0F,
                 pageWidth, pageHeight,
                 totem$PAGE_SOURCE_WIDTH, totem$PAGE_SOURCE_HEIGHT,
                 256, 256);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BookViewScreen.BOOK_LOCATION,
+        graphics.blit(GuiPipeline.TEXTURED, BookViewScreen.BOOK_LOCATION,
                 spreadLeft + totem$pageStride(), pageTop, 0.0F, 0.0F,
                 pageWidth, pageHeight,
                 totem$PAGE_SOURCE_WIDTH, totem$PAGE_SOURCE_HEIGHT,
@@ -223,16 +219,15 @@ abstract class BookViewScreenMixin extends Screen {
     @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
     private void totem$renderSpread(
             GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float partialTick,
             CallbackInfo callback
     ) {
         if (!totem$isManual()) {
             return;
         }
         totem$ensureVirtualPages();
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         int spreadLeft = totem$spreadLeft();
         totem$renderPage(graphics, currentPage, spreadLeft, mouseX, mouseY);
         int rightPage = currentPage + 1;
@@ -391,8 +386,8 @@ abstract class BookViewScreenMixin extends Screen {
     @Unique
     private void totem$updateButtonVisibility() {
         int pageCount = totem$pageCount();
-        backButton.visible = currentPage > 0;
-        forwardButton.visible = currentPage + 2 < pageCount;
+        backButton.setVisible(currentPage > 0);
+        forwardButton.setVisible(currentPage + 2 < pageCount);
     }
 
     @Unique
@@ -448,7 +443,7 @@ abstract class BookViewScreenMixin extends Screen {
         float heightRoom = (height - totem$MIN_SCREEN_MARGIN - totem$CONTROL_STRIP_HEIGHT
                 - totem$COMPACT_PAGE_HEIGHT)
                 / (float) (totem$ROOMY_PAGE_HEIGHT - totem$COMPACT_PAGE_HEIGHT);
-        return Mth.clamp(Math.min(widthRoom, heightRoom), 0.0F, 1.0F);
+        return Math.clamp(Math.min(widthRoom, heightRoom), 0.0F, 1.0F);
     }
 
     @Unique
