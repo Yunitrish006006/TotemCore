@@ -14,8 +14,12 @@ SavedData。Core 也提供原版
   功能模組。
 - 使用獨立模組時，把 `totem-core-0.7.25.jar` 與相容的功能模組一起放進
   Client／Server 的 `mods/`。
-- 0.7.x 功能模組改用驗證過的 Core minor 範圍；目前目標為
-  `totem-core >=0.7.22 <0.8.0`，不再因 Core patch release 強迫全系列重發。
+- [Modrinth 上的 TotemLibrary](https://modrinth.com/mod/totemlibrary) 就是 TotemCore。每端只保留一份符合 Minecraft 版本的 JAR。
+- 各功能模組會指定相容範圍。例如 TotemRemnant 0.2.33 需要 `totem-core >=0.7.25 <0.8.0`。從 26.3 升級時，請同步更新 Fabric API、Core 與功能模組。
+
+## 0.7.25 更新
+
+共用雙頁手冊已適配 Minecraft 26.4 的畫面繪製與輸入。點選目錄章節可直接跳到對應跨頁，原版書本仍使用原有的翻頁連結。
 
 ## 相容需求
 
