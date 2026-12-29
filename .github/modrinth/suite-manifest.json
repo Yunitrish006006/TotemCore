@@ -8,7 +8,7 @@
         "title": "TotemRemnant",
         "slug": "totem-remnant",
         "description": "Carry upgradeable backpacks, combine protective modules, recover eligible items after death, and crystallize Echo Shards from sculk.",
-        "body_sha256": "e3e948c65b9df1969d77e20bad3cca97b35af9a76f51a0d8a0164769bcd54ed9"
+        "body_sha256": "cd3d84276d60711b877eb44319bdb46c96cd24266a13481a45c6f80607f2e017"
       },
       "changes": {
         "body_file": "descriptions/TotemRemnant.md"
@@ -97,7 +97,7 @@
         "title": "TotemLibrary",
         "slug": "totemlibrary",
         "description": "Shared foundation for Totem mods: one growing in-game manual, persistent friendships, optional integrations, and reusable server/client APIs.",
-        "body_sha256": "b85b1bc4a273f4cf7c3d54c62baffb41b722f07da6aee1db1875b8666d47df11"
+        "body_sha256": "f26175514cfa358b3b04e84b4b081394f6d4f1b1b040e3cba785004bde9e14dc"
       },
       "changes": {
         "body_file": "descriptions/TotemCore.md"

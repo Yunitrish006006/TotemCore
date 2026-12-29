@@ -6,7 +6,7 @@ Only project summaries and bodies are changed. Project names, slugs, disclosures
 
 | Module | Release | Feature evidence |
 | --- | --- | --- |
-| TotemCore / TotemLibrary | 0.7.18 | src/main/resources/assets/totem-core/lang/en_us.json; api/v1/manual/TotemManualPlayerHelper.java; onboarding initialization; Friendship API; docs/api-v1.md |
+| TotemCore / TotemLibrary | 0.7.25 | README; src/main/resources/assets/totem-core/lang/en_us.json; api/v1/manual/TotemManualPlayerHelper.java; onboarding initialization; Friendship API; docs/api-v1.md |
 | TotemAlchemy | 0.1.49 | Module .github/modrinth/description-sources.md; brewing, research, mixture timing and data-pack recipes |
 | TotemAutomata | 0.1.24 | README; wrench interaction and gathering controller; furnace routing; container safety bridges; LLM request construction |
 | TotemDiscordBridge | 0.1.13 | README; bridge configuration, account binding commands, event subscriptions and localization |
@@ -14,7 +14,7 @@ Only project summaries and bodies are changed. Project names, slugs, disclosures
 | TotemExcavation | 0.1.13 | README; hammer selection/excavation and mature-crop harvest implementation |
 | TotemLocksmith | 0.1.10 | README; LockAccessPolicy.java; registry/LocksmithGameRules.java; en_us management manual |
 | TotemNexus | 0.3.16 | README; space/NexusDistributedSpawnAuthority.java; structure scanning, travel and death-node services |
-| TotemRemnant | 0.2.21 | README; BackpackUpgradeType and upgrade recipes; echo/EchoShardCrystallization.java; en_us and zh_tw item/manual text |
+| TotemRemnant | 0.2.33 | README; BackpackUpgradeType and upgrade recipes; echo/EchoShardCrystallization.java; en_us and zh_tw item/manual text |
 | TotemVanillaTweaks / Totemvt | 0.1.25 | README; inventory sorting, bookshelf/concrete/furnace behavior and Observer command/provider implementation |
 | TotemVillagers | 0.1.36 | README; physical economy, woodcutter, builder and guard production; village generation and rollback mode |
 
