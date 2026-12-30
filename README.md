@@ -1,5 +1,7 @@
 # TotemCore
 
+**0.7.25 · Minecraft 26.4** · [GitHub Releases](https://github.com/Yunitrish006006/TotemCore/releases) · [更新紀錄](CHANGELOG.md)
+
 TotemCore 是 Totem 系列功能模組的共用 API 基礎。它提供跨模組契約、
 生命週期介面、API 版本協商與共用好友關係；不註冊物品、方塊或功能模組專屬
 SavedData。Core 也提供原版
@@ -9,6 +11,8 @@ SavedData。Core 也提供原版
 目前版本為 **0.7.25**，API root 為 `dev.totem.core.api.v1`。
 
 ## 誰需要安裝
+
+用戶端與伺服器請使用 Minecraft 26.4、Java 25 以上、Fabric Loader 0.20.1 以上，以及對應 26.4 的 [Fabric API](https://modrinth.com/mod/fabric-api)。將模組 JAR 放進 `mods`，升級時請移除同模組的舊檔。
 
 - 一般玩家不會單獨從 TotemCore 得到玩法；它必須搭配至少一個 Totem
   功能模組。
