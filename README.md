@@ -21,6 +21,19 @@ SavedData。Core 也提供原版
 - [Modrinth 上的 TotemLibrary](https://modrinth.com/mod/totemlibrary) 就是 TotemCore。每端只保留一份符合 Minecraft 版本的 JAR。
 - 各功能模組會指定相容範圍。例如 TotemRemnant 0.2.33 需要 `totem-core >=0.7.25 <0.8.0`。從 26.3 升級時，請同步更新 Fabric API、Core 與功能模組。
 
+## 開發版的共用生物設定介面
+
+需要包含 `totem:entity_settings_v1` 支援的 Core 開發版。伺服器載入提供設定的模組後，管理員可按 Esc 選擇「Totem 設定」，或輸入 `/totem config`。用戶端只需要 Core 即可顯示這個介面。已發布的 0.7.25 不含此功能。
+
+- 選擇左上角的模組按鈕可輪流開啟已註冊的頁面。`/totem config <id>` 或 `/<id> config` 可直達指定頁面，例如 `/jepa config`。
+- 搜尋與分類會同時生效。滾輪、翻頁、切換清單和 3D 圖鑑都會保留編輯內容。批次操作只改動篩選結果中可選取的項目。按 Esc 或取消可捨棄變更。
+- 只有按下「儲存並套用」時才向伺服器提交草稿。伺服器核對權限、目前開啟的頁面、物種順序、鎖定狀態與原設定，再由提供者寫入並套用。若其他管理員已修改設定，請重新開啟頁面。
+- Observer 依照版本化語意快照顯示唯讀畫面，不傳送搜尋文字或設定工作階段編號。提供者只應提供公開的物種資料。
+
+### 註冊設定頁
+
+在伺服器模組的 `fabric.mod.json` 的 `entrypoints` 新增 `"totem:entity_settings_v1": ["example.MySettings"]`。實作 `dev.totem.core.api.v1.settings.EntitySettingsProvider`，提供唯一的指令名稱、唯讀快照及儲存回呼。Core 最多接受 16 個模組，每頁支援 1 至 64 個不重複且順序固定的物種 ID。Core 負責通用操作、傳輸與唯讀重建，提供者負責設定保存、可用條件及遊戲規則。只需伺服器端支援的模組可使用 Fabric 延遲載入機制，不必從主初始化類別載入選配 API。
+
 ## 0.7.25 更新
 
 共用雙頁手冊已適配 Minecraft 26.4 的畫面繪製與輸入。點選目錄章節可直接跳到對應跨頁，原版書本仍使用原有的翻頁連結。

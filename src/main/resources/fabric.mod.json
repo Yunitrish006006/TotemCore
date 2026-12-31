@@ -8,7 +8,8 @@
   "environment": "*",
   "entrypoints": {
     "main": ["dev.totem.core.TotemCore"],
-    "client": ["dev.totem.core.client.TotemCoreClient"]
+    "client": ["dev.totem.core.client.TotemCoreClient"],
+    "totem:observer_screen_provider": ["dev.totem.core.client.settings.SettingsObserver"]
   },
   "mixins": [
     "totem-core.mixins.json",

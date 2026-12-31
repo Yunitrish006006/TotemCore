@@ -7,5 +7,6 @@ public final class TotemCoreClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         TotemStarterManualOverlay.register();
+        dev.totem.core.client.settings.SettingsClient.register();
     }
 }
