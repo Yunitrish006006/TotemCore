@@ -20,6 +20,7 @@ public final class TotemCore implements ModInitializer {
         LegacyAliasBootstrap.register();
         LegacyAdvancementMigration.register();
         TotemManualPayloadRegistration.register();
+        dev.totem.core.network.SettingsServer.register();
         TotemManualOnboarding.register();
         LOGGER.info(
                 "TotemCore API {}.{} initialized with guided manual onboarding and {} legacy item aliases",

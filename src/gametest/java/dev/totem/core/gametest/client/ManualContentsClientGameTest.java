@@ -92,7 +92,7 @@ public final class ManualContentsClientGameTest implements FabricClientGameTest 
             context.waitTicks(5);
         }
     }
-    private static void reloadLanguage(ClientGameTestContext context, String language) {
+    public static void reloadLanguage(ClientGameTestContext context, String language) {
         var reload = new java.util.concurrent.atomic.AtomicReference<java.util.concurrent.CompletableFuture<Void>>();
         context.runOnClient(client -> {
             client.options.languageCode = language; client.getLanguageManager().setSelected(language);
